@@ -1,0 +1,878 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: #eaf3ff;
+  color: #0f172a;
+}
+
+/* ================= LAYOUT ================= */
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  padding: 20px 0;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  height: 28px;
+}
+
+.nav-links a {
+  margin: 0 12px;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.login {
+  padding: 8px 16px;
+  border: 1.5px solid #2563eb;
+  border-radius: 20px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.signup {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+  position: relative; /* REQUIRED for doctor positioning */
+  padding: 0;
+}
+
+.hero-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* ================= HERO TEXT ================= */
+
+.hero-text {
+  max-width: 572px;
+}
+
+.hero-title {
+  width: 572px;
+  margin-top: 156px;   /* logo → title */
+  margin-bottom: 0;
+
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 64px;
+  letter-spacing: 0;
+}
+
+.hero-title span {
+  color: #2563eb;
+}
+
+.hero-desc {
+  width: 419px;
+  margin-top: 25px;
+  margin-bottom: 0;
+
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: #475569;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box {
+  margin-top: 85px;
+  width: 590px;
+  height: 73px;
+  background: white;
+  border-radius: 50px;
+
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  gap: 6px;
+}
+
+.search-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.search-item:first-child {
+  border-right: 1px solid #e5e7eb;
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  color: #000;
+}
+
+.search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+
+  font-size: 14px;
+  color: #000;
+}
+
+.search-input::placeholder {
+  color: #000;
+}
+
+.search-btn {
+  width: 56px;
+  height: 56px;
+  background: #2563eb;
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-btn svg {
+  width: 24px;
+  height: 24px;
+  color: white;
+}
+
+/* ================= DOCTOR IMAGE ================= */
+
+.hero-image {
+  position: absolute;
+  left: 600px;   /* Figma value */
+  top: 71px;    /* Figma value */
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 800px;
+  height: auto;
+}
+
+
+
+/* ================= STATS ================= */
+/* ================= STATS ================= */
+
+.stats {
+  margin-top: 104px;        /* search bar → stats */
+  background: #0b5ed7;
+  padding: 24px 0;
+}
+
+.stats-content {
+  display: flex;
+  justify-content: flex-start;
+  gap: 91px;                /* EXACT spacing */
+
+  margin-left: 120px;       /* first stat position */
+}
+
+/* EACH STAT CARD */
+.stat {
+  width: 145px;
+  height: 104px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat h3 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 700;      /* Bold */
+  font-size: 64px;       /* EXACT */
+  line-height: 1;        /* 100% */
+  letter-spacing: 0;
+
+  color: #ffffff;
+}
+
+
+.stat p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #dbeafe;
+}
+
+
+/* ================= FAVOURITE CURVE ================= */
+
+.favourite-wrap {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4.32px;
+}
+
+.favourite-curve {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2.14deg);
+
+  top: 100%;
+  margin-top: 0.28px;
+
+  width: 278px;
+  height: auto;
+  pointer-events: none;
+}
+/* ================= ELLIPSE BEHIND DOCTOR ================= */
+
+.doctor-ellipse {
+  position: absolute;
+
+  width: 800px;
+  height: 800px;
+
+  /* relative to doctor */
+  top: 152px;     /* adjust later if needed */
+  left: 100px;    /* adjust later if needed */
+
+  z-index: 1;
+}
+
+/* doctor stays above ellipse */
+.doctor-img {
+  position: relative;
+  width: 800px;
+  height: auto;
+  z-index: 2;
+  bottom: -48px;
+}
+/* Force search bar above ellipse */
+.search-box {
+  position: relative;
+  z-index: 10;
+}
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+.search-box {
+  position: relative;
+  z-index: 10;   /* search bar ABOVE ellipse */
+}
+
+/* ================= CONSULTING SECTION ================= */
+
+.consulting {
+  width: 100%;
+   position: relative;
+  min-height: 1143px;
+  background: #ffffff;
+  padding-top: 120px;
+}
+
+/* Title */
+.consulting-title {
+  position: absolute;
+
+  left: 120px;     /* EXACT from Figma */
+  top: 150px;      /* EXACT from Figma */
+
+  width: 593px;
+  height: 62px;
+
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+
+  margin: 0;       /* IMPORTANT: remove browser spacing */
+}
+
+
+/* ================= CARDS ================= */
+
+.consulting-cards {
+  position: absolute;
+
+  left: 120px;          /* EXACT: cards start from left */
+  top: 252px;           /* 150 (title top) + 62 (title height) + 40 gap */
+
+  display: flex;
+  gap: 20px;            /* EXACT card gap */
+
+}
+
+
+.consulting-card {
+  width: 285px;
+  height: 285px;
+  border-radius: 20px;
+  border: 1px solid #0f172a;
+  padding: 32px 24px;
+  background: #ffffff;
+}
+
+.consulting-card.active {
+  background: #0b5ed7;
+  color: white;
+  border: none;
+}
+
+.consulting-card h3 {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.consulting-card p {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Card icon circle */
+.card-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #E6F5FC;
+}
+
+/* ================= WHY CHOOSE US ================= */
+
+
+/* Left image */
+.why-image {
+  position: absolute;
+
+  left: 120px;     /* EXACT from Figma */
+  top: 687px;      /* 252 + 285 + 150 */
+
+  width: 530px;
+  height: 306px;
+  border-radius: 20px;
+
+  object-fit: cover;
+}
+
+
+/* Right text */
+.why-text {
+  position: absolute;
+
+  left: 730px;     /* from Figma */
+  top: 687px;      /* SAME as image top */
+
+  width: 502px;
+  padding-bottom: 33px;
+}
+
+.why-text h2 {
+  margin: 0;
+
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+
+.why-text h2 {
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Checklist */
+.why-list {
+  margin-top: 33px;
+  list-style: none;
+  padding: 0;
+}
+
+.why-list li {
+  width: 500px;
+  font-size: 16px;
+  line-height: 1;
+  margin-bottom: 20px;
+  position: relative;
+  padding-left: 24px;
+}
+
+.why-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #0b5ed7;
+}
+
+/* Learn more */
+.learn-more {
+  display: inline-block;
+  margin-top: 34px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0b5ed7;
+  text-decoration: none;
+}
+/* circle container */
+.card-icon {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #E6F5FC;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 16px; /* space before title */
+}
+
+/* icon inside circle */
+.card-icon img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+/* Lungs icon */
+.icon-lungs {
+  width: 43px;
+  height: 39px;
+  color: #1379B1;
+}
+/* Supplement icon */
+.icon-supplement {
+  width: 45px;
+  height: 43px;
+}
+.icon-supplement {
+  color: #0360D9;
+}
+/* Mental Health icon */
+.icon-mental {
+  width: 34px;
+  height: 37px;
+  color: #0360D9;
+}
+
+
+/* ================= TESTIMONIALS ================= */
+
+.testimonials {
+  width: 1440px;        /* Figma width */
+  height: 616px;
+  background: #E1EEFF;
+
+  margin: 0 auto;       /* centers section */
+  position: relative;  /* anchor for absolute children */
+  overflow: hidden;    
+}
+
+
+.testimonials-content {
+  position: relative;
+  width: 1440px;
+  height: 100%;
+}
+
+
+/* LEFT TEXT */
+.testimonials-text {
+  position: absolute;
+  left: 120px;
+  top: 156px; /* 2169 - 2013 */
+  width: 490px;
+}
+
+.testimonials-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+.testimonials-title span {
+  color: #0b5ed7;
+}
+
+.testimonials-desc {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #475569;
+  width: 400px;
+}
+
+/* REVIEWS */
+.reviews {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatars img {
+  width: 52px;          /* Figma */
+  height: 52px;         /* Figma */
+  border-radius: 50%;
+
+  margin-left: -18px;  /* adjusted overlap for bigger size */
+  border: 1px solid #E1EEFF; /* Figma border */
+}
+
+
+.avatars img:first-child {
+  margin-left: 0;
+}
+
+.reviews-count {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* RIGHT CARD */
+.testimonial-card {
+  position: absolute;
+  left: 730px;
+  top: 156px;
+  width: 590px;
+  height: 305px;
+
+  background: #fff;
+  border: 1px solid #A8A8A8;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+/* CARD HEADER */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.user strong {
+  display: block;
+  font-size: 14px;
+}
+
+.user .date {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* STARS */
+/* STARS CONTAINER */
+.stars {
+  display: flex;
+  gap: 6px; /* small spacing between stars */
+}
+
+/* SINGLE STAR */
+.star {
+  width: 40px;
+  height: 40px;
+
+  background: white;
+  border-radius: 2px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 20px;
+  color: #F5BF00;
+  line-height: 1;
+}
+
+
+/* TEXT */
+.testimonial-text {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+
+
+
+
+
+.future-health {
+  width: 1440px;
+  height: 1260px;
+  background: #ffffff;
+
+  margin: 0 auto;
+  position: relative;   /* 🔑 anchor everything inside */
+  overflow: hidden;
+}
+
+.future-content {
+  position: relative;
+  width: 1440px;
+  height: 600px;
+}
+.future-text {
+  position: absolute;
+  left: 120px;
+  top: 150px;
+  width: 520px;
+}
+
+
+.future-title {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+}
+
+.future-title span {
+  color: #0b5ed7;
+}
+
+.future-desc {
+  margin-top: 24px;
+  width: 520px;
+
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.future-desc p {
+  margin: 0 0 14px 0; /* EXACT 14px gap */
+}
+
+.future-desc p:last-child {
+  margin-bottom: 0;
+}
+
+
+.future-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #0b5ed7;
+  text-decoration: none;
+}
+.future-image {
+  position: absolute;
+  left: 654px;
+  top: 150px;
+}
+
+.future-image img {
+  width: 666px;
+  height: 460px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.subscribe-box {
+  position: absolute;
+  left: 120px;
+  top: 700px;
+
+  width: 1200px;
+  height: 350px;
+
+  background: #0b5ed7;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.subscribe-box h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 32px;
+}
+.subscribe-input {
+  width: 700px;
+  height: 64px;
+
+  background: white;
+  border-radius: 50px;
+
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.subscribe-input input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding-left: 16px;
+}
+
+.subscribe-input button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+
+  background: #0b5ed7;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+  width: 1440px;          /* Figma width */
+  height: 471px;          /* Figma height */
+  background: #0360D9;
+
+  margin: 0 auto;         /* center the whole footer */
+  position: relative;
+}
+.footer-content {
+  position: absolute;
+  top: 120px;
+  left: 120px;
+
+  width: auto;              /* IMPORTANT */
+  display: flex;
+  align-items: flex-start;
+  gap: 166px;               /* EXACT Figma distance */
+}
+
+.footer-col {
+  width: 300px;
+  color: white;
+}
+
+.footer-logo {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.footer-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #E2E2E2;
+}
+
+.footer-col h4 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #E2E2E2;
+}
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.footer-socials img {
+  width: 20px;
+  height: 20px;
+}
+/* MAP IMAGE */
+.footer-map {
+  position: absolute;
+
+  width: 366px;          /* Figma */
+  height: 160px;         /* Figma */
+  left: 800px;           /* Figma */
+  top: 50px;            /* Figma */
+
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.footer-bottom {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 1200px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.3);
+
+  text-align: center;
+  font-size: 14px;
+  color: #E2E2E2;
+}
